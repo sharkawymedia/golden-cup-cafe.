@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Golden Cup Café ☕</title>
+<style>
+:root{--g:#D4A017;--g2:#b8860b;--g3:#8B6914;--bg:#070700;--bg2:#0d0c00;--bg3:#141300;--bg4:#1a1800;--t:#f0e6c8;--t2:#c0a060;--t3:#7a6035;--t4:#3a2a10}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font-family:'Segoe UI',Tahoma,Arial,sans-serif;direction:rtl;overflow-x:hidden}
+nav{position:fixed;top:0;width:100%;z-index:900;background:rgba(7,7,0,.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,160,23,.18);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.n-logo{color:var(--g);font-weight:800;font-size:1.05rem;text-decoration:none;display:flex;align-items:center;gap:6px}
+.n-links{display:flex;gap:16px;list-style:none}
+.n-links a{color:var(--t3);font-size:.8rem;text-decoration:none;transition:.2s}
+.n-links a:hover{color:var(--g)}
+.n-r{display:flex;align-items:center;gap:8px}
+.n-menu-btn{padding:7px 14px;background:var(--g);color:#000;border:none;border-radius:20px;font-size:.76rem;font-weight:700;cursor:pointer}
+.hb{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:4px;background:none;border:none}
+.hb span{width:21px;height:2px;background:var(--g);border-radius:2px;display:block;transition:.3s}
+@media(max-width:680px){.n-links{display:none;position:absolute;top:58px;right:0;left:0;background:rgba(7,7,0,.98);flex-direction:column;padding:14px 18px;gap:11px;border-bottom:1px solid rgba(212,160,23,.15)}.n-links.open{display:flex}.hb{display:flex}.n-menu-btn{font-size:.7rem;padding:6px 12px}}
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:58px}
+.h-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1400&fit=crop&q=80') center/cover;filter:brightness(.18)}
+.h-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,0,.15)0%,rgba(7,7,0,.85)100%)}
+.h-c{position:relative;text-align:center;padding:20px;max-width:680px;margin:0 auto}
+.h-badge{display:inline-block;padding:4px 18px;border:1px solid rgba(212,160,23,.45);border-radius:20px;font-size:.7rem;color:var(--g);letter-spacing:3px;margin-bottom:18px;text-transform:uppercase}
+.h-title{font-size:clamp(2.4rem,8vw,5rem);font-weight:800;color:#fff;text-shadow:0 3px 30px rgba(0,0,0,.9);line-height:1.05;margin-bottom:10px}
+.h-title .gl{color:var(--g);text-shadow:0 0 30px rgba(212,160,23,.4)}
+.h-sub{font-size:.95rem;color:var(--t2);margin-bottom:6px;letter-spacing:.5px}
+.h-desc{font-size:.85rem;color:var(--t3);line-height:1.8;margin-bottom:26px}
+.h-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.btn-g{padding:11px 26px;background:linear-gradient(135deg,var(--g),var(--g2));color:#000;border:none;border-radius:24px;font-size:.88rem;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:.2s;box-shadow:0 4px 20px rgba(212,160,23,.3)}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(212,160,23,.45)}
+.btn-o{padding:11px 26px;background:transparent;color:var(--g);border:2px solid var(--g);border-radius:24px;font-size:.88rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:.2s}
+.btn-o:hover{background:rgba(212,160,23,.08)}
+.h-info{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.h-info i{color:var(--t3);font-size:.75rem;display:flex;align-items:center;gap:4px;font-style:normal}
+.h-arr{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:22px;height:22px;border-right:2px solid var(--g);border-bottom:2px solid var(--g);transform:translateX(-50%) rotate(45deg);animation:bob 1.6s infinite}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:8px}}
+#about{padding:80px 20px;background:var(--bg2)}
+.s-hd{text-align:center;margin-bottom:40px}
+.s-tag{font-size:.68rem;letter-spacing:4px;color:var(--g3);text-transform:uppercase;margin-bottom:5px}
+.s-tit{font-size:clamp(1.4rem,4vw,2.2rem);font-weight:700;margin-bottom:4px}
+.s-tit .gl{color:var(--g)}
+.g-line{width:50px;height:2px;background:linear-gradient(90deg,transparent,var(--g),transparent);margin:9px auto}
+.ab-g{max-width:840px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+.ab-img{border-radius:14px;overflow:hidden;aspect-ratio:4/3;border:1px solid rgba(212,160,23,.18)}
+.ab-img img{width:100%;height:100%;object-fit:cover;opacity:.82}
+.ab-txt h3{font-size:1.05rem;color:var(--g);margin-bottom:11px}
+.ab-txt p{color:var(--t3);line-height:1.8;font-size:.85rem;margin-bottom:11px}
+.stats-r{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{background:var(--bg3);border:1px solid rgba(212,160,23,.12);border-radius:9px;padding:11px;text-align:center}
+.stat-n{font-size:1.35rem;font-weight:800;color:var(--g)}
+.stat-l{font-size:.7rem;color:var(--t3);margin-top:2px}
+@media(max-width:560px){.ab-g{grid-template-columns:1fr}}
+#menu{padding:80px 20px;background:var(--bg)}
+.m-wrap{max-width:1100px;margin:0 auto}
+.s-wrap{position:relative;margin-bottom:14px}
+.s-wrap input{width:100%;padding:11px 18px;background:var(--bg2);border:1px solid rgba(212,160,23,.18);border-radius:24px;color:var(--t);font-size:.86rem;outline:none;transition:.2s}
+.s-wrap input:focus{border-color:rgba(212,160,23,.38)}
+.s-wrap input::placeholder{color:var(--t3)}
+.cats-r{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:20px;scrollbar-width:none}
+.cats-r::-webkit-scrollbar{display:none}
+.cp{flex-shrink:0;padding:6px 14px;border-radius:17px;border:1px solid rgba(212,160,23,.2);background:transparent;color:var(--t3);font-size:.76rem;cursor:pointer;transition:.2s;white-space:nowrap}
+.cp.on,.cp:hover{background:var(--g);border-color:var(--g);color:#000;font-weight:700}
+.m-sec{margin-bottom:34px;display:none}
+.m-sec.show{display:block}
+.m-stt{font-size:.95rem;font-weight:700;color:var(--g);letter-spacing:1px;margin-bottom:13px;padding-bottom:7px;border-bottom:1px solid rgba(212,160,23,.12);display:flex;align-items:center;gap:6px}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}
+.pc{background:var(--bg2);border:1px solid rgba(212,160,23,.1);border-radius:14px;overflow:hidden;transition:.25s;position:relative}
+.pc:hover{border-color:rgba(212,160,23,.38);transform:translateY(-3px);box-shadow:0 10px 32px rgba(0,0,0,.45)}
+.pc.hp{opacity:.35;pointer-events:none}
+.pi{width:100%;aspect-ratio:5/4;overflow:hidden;background:var(--bg3);position:relative;display:flex;align-items:center;justify-content:center}
+.pi img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.pc:hover .pi img{transform:scale(1.07)}
+.p-ico{position:absolute;bottom:6px;right:6px;background:rgba(7,7,0,.72);border-radius:7px;padding:4px;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+.p-ico svg{width:22px;height:22px}
+.pop-b{position:absolute;top:7px;right:7px;background:var(--g);color:#000;font-size:.58rem;font-weight:700;padding:2px 7px;border-radius:9px;z-index:2}
+.pb{padding:10px 11px}
+.pn{font-size:1.08rem;font-weight:800;color:var(--t);margin-bottom:3px;line-height:1.2}
+.pd{font-size:.7rem;color:var(--t3);line-height:1.4;margin-bottom:9px;min-height:26px}
+.pf{display:flex;align-items:center;justify-content:space-between}
+.pp{font-size:1.12rem;font-weight:800;color:var(--g);line-height:1}
+.pp small{font-size:.62rem;color:var(--t3);font-weight:400}
+.ab{width:33px;height:33px;border-radius:50%;background:var(--g);border:none;color:#000;font-size:1.25rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;transition:.15s;flex-shrink:0}
+.ab:hover{background:#e8c040;transform:scale(1.12)}
+.qc{display:flex;align-items:center;gap:4px}
+.qb{width:27px;height:27px;border-radius:50%;border:1px solid var(--g3);background:transparent;color:var(--g);cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center;transition:.15s;line-height:1}
+.qb:hover{background:var(--g);color:#000}
+.qn{font-size:.92rem;font-weight:800;color:var(--g);min-width:18px;text-align:center}
+@media(max-width:480px){.pg{grid-template-columns:1fr 1fr}.pn{font-size:.95rem}}
+#cart-bar{position:fixed;bottom:0;left:0;right:0;z-index:700;background:rgba(9,9,0,.97);border-top:1px solid rgba(212,160,23,.3);padding:10px 18px;transform:translateY(100%);transition:.3s;backdrop-filter:blur(14px)}
+#cart-bar.show{transform:translateY(0)}
+.cb-in{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:9px}
+.cb-ico{font-size:1.25rem;cursor:pointer}
+.cb-cnt{background:var(--g);color:#000;width:21px;height:21px;border-radius:50%;font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cb-info{flex:1}
+.cb-tot{font-size:1rem;font-weight:800;color:var(--g)}
+.cb-tax{font-size:.65rem;color:var(--t3)}
+.cb-op{padding:8px 18px;background:var(--g);color:#000;border:none;border-radius:19px;font-size:.82rem;font-weight:700;cursor:pointer;flex-shrink:0;white-space:nowrap}
+#cart-panel{position:fixed;inset:0;z-index:800;display:none}
+#cart-panel.open{display:flex}
+.cp-ov{position:absolute;inset:0;background:rgba(0,0,0,.75)}
+.cp-dr{position:absolute;bottom:0;left:0;right:0;background:var(--bg2);border-top:2px solid rgba(212,160,23,.32);border-radius:20px 20px 0 0;max-height:84vh;overflow-y:auto;padding:15px 17px 22px}
+.cp-hd{width:36px;height:3px;background:var(--t3);border-radius:2px;margin:0 auto 13px}
+.cp-tp{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.cp-tp h3{color:var(--g);font-size:.95rem;font-weight:700}
+.cp-cl{background:none;border:none;color:var(--t3);font-size:1.35rem;cursor:pointer;line-height:1}
+.ci{display:flex;align-items:center;gap:8px;padding:9px;background:var(--bg3);border-radius:9px;margin-bottom:7px}
+.ci-n{flex:1;font-size:.86rem;font-weight:700;color:var(--t)}
+.ci-p{font-size:.86rem;color:var(--g);font-weight:700;min-width:52px;text-align:left;direction:ltr}
+.ci-d{background:none;border:none;color:var(--t3);cursor:pointer;font-size:.95rem;padding:2px}
+.sum{background:var(--bg3);border-radius:9px;padding:12px;border:1px solid rgba(212,160,23,.1)}
+.sr{display:flex;justify-content:space-between;margin-bottom:5px;font-size:.8rem;color:var(--t3)}
+.st{display:flex;justify-content:space-between;font-size:.98rem;font-weight:700;color:var(--g);padding-top:7px;border-top:1px solid rgba(212,160,23,.15);margin-top:5px}
+.tax-n{font-size:.67rem;color:var(--t3);text-align:center;margin-top:5px}
+.ck-btn{width:100%;padding:12px;background:linear-gradient(135deg,var(--g),var(--g2));color:#000;border:none;border-radius:24px;font-size:.92rem;font-weight:800;cursor:pointer;margin-top:12px;transition:.2s}
+.ck-btn:hover{transform:translateY(-2px);box-shadow:0 5px 18px rgba(212,160,23,.35)}
+.cl-btn{width:100%;padding:7px;background:transparent;color:var(--t3);border:1px solid rgba(212,160,23,.14);border-radius:17px;font-size:.76rem;cursor:pointer;margin-top:7px}
+.ec{text-align:center;padding:26px;color:var(--t3)}
+.ec-i{font-size:2.6rem;margin-bottom:7px}
+.od{text-align:center;padding:26px}
+.od-i{font-size:2.8rem;margin-bottom:9px}
+.od h3{color:var(--g);font-size:1.05rem;margin-bottom:6px}
+.od p{color:var(--t3);font-size:.82rem;margin-bottom:16px}
+.wa-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 22px;background:#25D366;color:#fff;border:none;border-radius:20px;font-size:.88rem;font-weight:700;cursor:pointer;text-decoration:none}
+#gallery{padding:80px 20px;background:var(--bg2)}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:9px;max-width:980px;margin:0 auto}
+.gi{aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid rgba(212,160,23,.1)}
+.gi img{width:100%;height:100%;object-fit:cover;transition:.35s;opacity:.78}
+.gi:hover img{transform:scale(1.08);opacity:1}
+#contact{padding:80px 20px;background:var(--bg)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:34px;max-width:860px;margin:0 auto}
+.ci2{display:flex;flex-direction:column;gap:17px}
+.cc{display:flex;gap:12px;align-items:flex-start}
+.cc-ico{width:40px;height:40px;background:rgba(212,160,23,.08);border:1px solid rgba(212,160,23,.22);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0}
+.cc-t h4{font-size:.85rem;color:var(--g);margin-bottom:2px}
+.cc-t p{font-size:.8rem;color:var(--t3);line-height:1.6}
+.cc-t a{color:var(--g);text-decoration:none}
+.cf{background:var(--bg2);border:1px solid rgba(212,160,23,.12);border-radius:12px;padding:17px;display:flex;flex-direction:column;gap:9px}
+.cf-tit{color:var(--g);font-size:.88rem;font-weight:700}
+.ci3{padding:9px 12px;background:var(--bg3);border:1px solid rgba(212,160,23,.12);border-radius:7px;color:var(--t);font-size:.82rem;outline:none;resize:none;direction:rtl;transition:.2s}
+.ci3::placeholder{color:var(--t3)}
+.ci3:focus{border-color:rgba(212,160,23,.33)}
+.ci3.ta{min-height:78px}
+@media(max-width:560px){.cg{grid-template-columns:1fr}}
+footer{background:var(--bg2);border-top:1px solid rgba(212,160,23,.11);padding:26px 20px;text-align:center}
+.f-logo{font-size:1.35rem;font-weight:800;color:var(--g);margin-bottom:5px}
+.f-addr{font-size:.78rem;color:var(--t3);margin-bottom:9px}
+.f-lks{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.f-lks a{color:var(--t3);text-decoration:none;font-size:.76rem;transition:.2s}
+.f-lks a:hover{color:var(--g)}
+.f-cp{font-size:.7rem;color:var(--t4)}
+#adm-ov{position:fixed;inset:0;z-index:2000;background:var(--bg);display:none;flex-direction:column;overflow:hidden}
+#adm-ov.show{display:flex}
+.an{background:var(--bg2);border-bottom:1px solid rgba(212,160,23,.18);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.an-tit{color:var(--g);font-size:.9rem;font-weight:700}
+.an-cl{padding:5px 13px;background:rgba(212,160,23,.07);border:1px solid var(--g3);color:var(--g);border-radius:13px;cursor:pointer;font-size:.75rem}
+.at-row{display:flex;gap:5px;padding:10px 16px;background:var(--bg2);border-bottom:1px solid rgba(212,160,23,.09);overflow-x:auto;flex-shrink:0}
+.at-row::-webkit-scrollbar{display:none}
+.at{flex-shrink:0;padding:5px 12px;border-radius:12px;border:1px solid rgba(212,160,23,.16);background:transparent;color:var(--t3);font-size:.75rem;cursor:pointer;transition:.2s}
+.at.on{background:var(--g);color:#000;font-weight:700;border-color:var(--g)}
+.ab2{flex:1;overflow-y:auto;padding:16px}
+.as{display:none}
+.as.show{display:block}
+.acard{background:var(--bg2);border:1px solid rgba(212,160,23,.12);border-radius:10px;padding:14px;margin-bottom:13px}
+.acard-t{font-size:.85rem;color:var(--g);font-weight:700;margin-bottom:10px}
+.ai{width:100%;padding:8px 10px;background:var(--bg3);border:1px solid rgba(212,160,23,.16);border-radius:7px;color:var(--t);font-size:.8rem;outline:none;margin-bottom:7px}
+.ai::placeholder{color:var(--t3)}
+.asel{width:100%;padding:8px 10px;background:var(--bg3);border:1px solid rgba(212,160,23,.16);border-radius:7px;color:var(--t);font-size:.8rem;outline:none;margin-bottom:7px;cursor:pointer}
+.a-btn{padding:7px 16px;border:none;border-radius:16px;cursor:pointer;font-size:.8rem;font-weight:700;transition:.2s}
+.a-btn-g{background:var(--g);color:#000}
+.a-btn-g:hover{background:#e8c040}
+.a-btn-r{background:#c0392b;color:#fff}
+.a-btn-sm{padding:4px 9px;font-size:.7rem}
+.ai-row{display:flex;align-items:center;gap:7px;padding:8px;background:var(--bg3);border-radius:7px;margin-bottom:5px;flex-wrap:wrap}
+.ai-n{flex:1;font-size:.8rem;color:var(--t);min-width:80px;font-weight:600}
+.ai-p{font-size:.8rem;color:var(--g);font-weight:700;min-width:46px}
+.ai-btns{display:flex;gap:4px;flex-wrap:wrap}
+.tgl{padding:3px 8px;border-radius:8px;border:1px solid;font-size:.66rem;cursor:pointer;font-weight:700}
+.tgl.v{border-color:#27ae60;color:#27ae60;background:rgba(39,174,96,.08)}
+.tgl.h{border-color:#e74c3c;color:#e74c3c;background:rgba(231,76,60,.08)}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}
+.astat{background:var(--bg3);border:1px solid rgba(212,160,23,.1);border-radius:9px;padding:12px;text-align:center}
+.as-n{font-size:1.3rem;font-weight:800;color:var(--g)}
+.as-l{font-size:.68rem;color:var(--t3);margin-top:2px}
+.lbl{font-size:.72rem;color:var(--t3);margin-bottom:2px;display:block}
+#em{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+#em.show{display:flex}
+.eb{background:var(--bg2);border:1px solid rgba(212,160,23,.28);border-radius:13px;padding:20px;width:min(370px,92vw);max-height:90vh;overflow-y:auto}
+.eb h3{color:var(--g);font-size:.9rem;font-weight:700;margin-bottom:13px;display:flex;justify-content:space-between;align-items:center}
+.eb-cl{background:none;border:none;color:var(--t3);font-size:1.25rem;cursor:pointer;line-height:1}
+#adm-lg{position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;backdrop-filter:blur(12px)}
+#adm-lg.show{display:flex}
+.lb{background:var(--bg2);border:1px solid rgba(212,160,23,.28);border-radius:15px;padding:26px;width:min(310px,90vw);text-align:center}
+.l-logo{font-size:1.7rem;font-weight:800;color:var(--g);margin-bottom:3px}
+.l-sub{font-size:.75rem;color:var(--t3);margin-bottom:16px}
+.l-inp{width:100%;padding:10px 13px;background:var(--bg3);border:1px solid rgba(212,160,23,.17);border-radius:9px;color:var(--t);font-size:.9rem;outline:none;text-align:center;letter-spacing:3px;margin-bottom:8px}
+.l-btn{width:100%;padding:10px;background:var(--g);color:#000;border:none;border-radius:9px;font-size:.9rem;font-weight:700;cursor:pointer}
+.l-err{font-size:.75rem;color:#e74c3c;margin-top:6px;min-height:17px}
+.l-cl{display:block;margin-top:9px;font-size:.72rem;color:var(--t3);cursor:pointer;background:none;border:none;width:100%}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(28px);background:rgba(14,13,0,.96);border:1px solid rgba(212,160,23,.32);color:var(--t);padding:8px 18px;border-radius:19px;font-size:.8rem;z-index:9999;transition:.25s;opacity:0;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<nav>
+  <a class="n-logo" href="#hero">☕ <span id="siteName">Golden Cup</span></a>
+  <ul class="n-links" id="navL">
+    <li><a href="#about" onclick="closeNav()">من نحن</a></li>
+    <li><a href="#menu" onclick="closeNav()">المنيو</a></li>
+    <li><a href="#gallery" onclick="closeNav()">الصور</a></li>
+    <li><a href="#contact" onclick="closeNav()">تواصل</a></li>
+  </ul>
+  <div class="n-r">
+    <button class="n-menu-btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">📋 المنيو</button>
+    <button class="hb" id="hb" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="h-bg"></div>
+  <div class="h-ov"></div>
+  <div class="h-c">
+    <div class="h-badge">GOLDEN CUP CAFÉ</div>
+    <h1 class="h-title"><span class="gl" id="hName">Golden Cup</span><br>Café</h1>
+    <p class="h-sub" id="hSub">مكانك المثالي للقعدة الحلوة والمزاج الرايق 😄</p>
+    <p class="h-desc">جودة وطعم وأجواء مميزة في انتظارك كل يوم ❤️<br>مشروبات • حلويات • شيشة • كوكتيلات</p>
+    <div class="h-btns">
+      <a href="#menu" class="btn-g">📋 شوف المنيو</a>
+      <a href="https://wa.me/201022104206" target="_blank" class="btn-o">📞 تواصل</a>
+    </div>
+    <div class="h-info">
+      <i id="hAddr">📍 ميدان الساعة — فيصل</i>
+      <i>⏰ مفتوح 24 ساعة</i>
+      <i id="hPhone">📞 01022104206</i>
+    </div>
+  </div>
+  <div class="h-arr"></div>
+</section>
+
+<section id="about">
+  <div class="s-hd"><div class="s-tag">OUR STORY</div><h2 class="s-tit">من <span class="gl">نحن</span></h2><div class="g-line"></div></div>
+  <div class="ab-g">
+    <div class="ab-img"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600&fit=crop&q=80" alt="Golden Cup Café"></div>
+    <div class="ab-txt">
+      <h3>☕ قهوتك بطريقتك</h3>
+      <p id="aboutTxt">Golden Cup Café — مكان صُمِّم لك أنت. سواء جاي تشرب قهوة بالهدوء، أو تقضي وقت مع أصحابك، أو تشتغل وعندك wifi سريع — إحنا هنا ليك 24 ساعة.</p>
+      <p>بنقدملك أكبر تشكيلة من المشروبات الساخنة والباردة، الكوكتيلات، العصائر الطازجة، الحلويات، والشيشة.</p>
+      <div class="stats-r">
+        <div class="stat"><div class="stat-n">+100</div><div class="stat-l">صنف في المنيو</div></div>
+        <div class="stat"><div class="stat-n">24/7</div><div class="stat-l">مفتوحين دايمًا</div></div>
+        <div class="stat"><div class="stat-n">⭐4.8</div><div class="stat-l">تقييم الضيوف</div></div>
+        <div class="stat"><div class="stat-n">😄</div><div class="stat-l">مزاج رايق دايمًا</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="s-hd">
+    <div class="s-tag">MENU</div>
+    <h2 class="s-tit">قائمة <span class="gl">المشروبات</span></h2>
+    <div class="g-line"></div>
+    <p style="font-size:.78rem;color:var(--t3);margin-top:7px" id="menuInfo">📍 ميدان الساعة — شارع المنشية — الطالبية فيصل | 📞 01022104206</p>
+  </div>
+  <div class="m-wrap">
+    <div class="s-wrap"><input id="sIn" type="text" placeholder="🔍 ابحث في المنيو..." oninput="renderM()"></div>
+    <div class="cats-r" id="catsR"></div>
+    <div id="mBody"></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="s-hd"><div class="s-tag">GALLERY</div><h2 class="s-tit">من <span class="gl">عندنا</span></h2><div class="g-line"></div></div>
+  <div class="gg">
+    <div class="gi"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&fit=crop" loading="lazy" alt="coffee"></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=400&fit=crop" loading="lazy" alt="frappe"></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&fit=crop" loading="lazy" alt="shake"></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&fit=crop" loading="lazy" alt="mojito"></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=400&fit=crop" loading="lazy" alt="cake"></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?w=400&fit=crop" loading="lazy" alt="cocktail"></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1462453012520-26c4aec78b6e?w=400&fit=crop" loading="lazy" alt="latte"></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1553279457-d992eded1f62?w=400&fit=crop" loading="lazy" alt="mango"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="s-hd"><div class="s-tag">CONTACT</div><h2 class="s-tit">تواصل <span class="gl">معنا</span></h2><div class="g-line"></div></div>
+  <div class="cg">
+    <div class="ci2">
+      <div class="cc"><div class="cc-ico">📍</div><div class="cc-t"><h4>العنوان</h4><p id="cAddr">ميدان الساعة — شارع المنشية — الطالبية فيصل</p></div></div>
+      <div class="cc"><div class="cc-ico">📞</div><div class="cc-t"><h4>الهاتف</h4><p><a href="tel:01022104206" id="cPhone">01022104206</a></p></div></div>
+      <div class="cc"><div class="cc-ico">⏰</div><div class="cc-t"><h4>أوقات العمل</h4><p>مفتوحين 24 ساعة — طول الأسبوع ❤️</p></div></div>
+      <div class="cc"><div class="cc-ico">💬</div><div class="cc-t"><h4>واتساب</h4><p><a href="https://wa.me/201022104206" id="cWa" target="_blank">اضغط للتواصل</a></p></div></div>
+      <div style="text-align:center;margin-top:8px">
+        <div id="qrC" style="display:inline-block;background:#fff;padding:7px;border-radius:8px"></div>
+        <p style="font-size:.7rem;color:var(--t3);margin-top:5px">امسح للتواصل عبر واتساب</p>
+      </div>
+    </div>
+    <div class="cf">
+      <div class="cf-tit">💬 ابعت رسالة</div>
+      <input class="ci3" id="cfN" type="text" placeholder="اسمك">
+      <input class="ci3" id="cfP" type="tel" placeholder="رقم تليفونك">
+      <textarea class="ci3 ta" id="cfM" placeholder="رسالتك..."></textarea>
+      <button class="btn-g" onclick="sendMsg()" style="justify-content:center">إرسال عبر واتساب 📱</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">☕ Golden Cup Café</div>
+  <div class="f-addr" id="fAddr">📍 ميدان الساعة — شارع المنشية — الطالبية فيصل | 📞 01022104206 | ⏰ 24 ساعة</div>
+  <div class="f-lks">
+    <a href="#hero">الرئيسية</a><a href="#about">من نحن</a><a href="#menu">المنيو</a>
+    <a href="#gallery">الصور</a><a href="#contact">تواصل</a>
+    <a href="#" onclick="showLogin();return false">⚙️ لوحة التحكم</a>
+  </div>
+  <p class="f-cp">© 2024 Golden Cup Café — جميع الحقوق محفوظة</p>
+</footer>
+
+<!-- CART BAR -->
+<div id="cart-bar">
+  <div class="cb-in">
+    <span class="cb-ico" onclick="openCart()">🛒</span>
+    <div class="cb-cnt" id="cbC">0</div>
+    <div class="cb-info">
+      <div class="cb-tot" id="cbT">0 جنيه</div>
+      <div class="cb-tax">* غير شامل الضريبة</div>
+    </div>
+    <button class="cb-op" onclick="openCart()">عرض الطلب ↑</button>
+  </div>
+</div>
+
+<!-- CART PANEL -->
+<div id="cart-panel">
+  <div class="cp-ov" onclick="closeCart()"></div>
+  <div class="cp-dr">
+    <div class="cp-hd"></div>
+    <div class="cp-tp"><h3>🛒 طلبك</h3><button class="cp-cl" onclick="closeCart()">✕</button></div>
+    <div id="cCont"></div>
+  </div>
+</div>
+
+<!-- ADMIN OVERLAY -->
+<div id="adm-ov">
+  <div class="an"><span class="an-tit">⚙️ لوحة تحكم Golden Cup Café</span><button class="an-cl" onclick="closeAdm()">✕ خروج</button></div>
+  <div class="at-row">
+    <button class="at on" onclick="showAT('dash')">📊 الرئيسية</button>
+    <button class="at" onclick="showAT('items')">📋 المنتجات</button>
+    <button class="at" onclick="showAT('add')">➕ إضافة</button>
+    <button class="at" onclick="showAT('set')">⚙️ الإعدادات</button>
+    <button class="at" onclick="showAT('qr')">📱 QR Code</button>
+  </div>
+  <div class="ab2">
+    <div class="as show" id="as-dash">
+      <div class="ag" id="admSt"></div>
+      <div class="acard" style="margin-top:12px"><div class="acard-t">⭐ المنتجات المميزة</div><div id="topIt"></div></div>
+    </div>
+    <div class="as" id="as-items">
+      <div class="acard">
+        <div class="acard-t">📋 إدارة المنتجات</div>
+        <input class="ai" id="admSr" type="text" placeholder="🔍 ابحث..." oninput="renderAI()">
+        <select class="asel" id="admCF" onchange="renderAI()"><option value="">كل الأقسام</option></select>
+        <div id="aiList"></div>
+      </div>
+    </div>
+    <div class="as" id="as-add">
+      <div class="acard">
+        <div class="acard-t">➕ إضافة منتج جديد</div>
+        <span class="lbl">اسم المنتج *</span><input class="ai" id="a-n" type="text" placeholder="مثال: كابتشينو بالكراميل">
+        <span class="lbl">القسم *</span><select class="asel" id="a-c"></select>
+        <span class="lbl">السعر (جنيه) *</span><input class="ai" id="a-p" type="number" placeholder="0">
+        <span class="lbl">الوصف</span><input class="ai" id="a-d" type="text" placeholder="وصف قصير">
+        <span class="lbl">رابط الصورة (URL)</span><input class="ai" id="a-i" type="text" placeholder="https://...">
+        <label style="display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--t3);cursor:pointer;margin-bottom:8px"><input type="checkbox" id="a-pop"> منتج مميز / الأكثر طلبًا</label>
+        <button class="a-btn a-btn-g" onclick="addItem()" style="width:100%">➕ إضافة</button>
+      </div>
+    </div>
+    <div class="as" id="as-set">
+      <div class="acard">
+        <div class="acard-t">⚙️ إعدادات الكافيه</div>
+        <span class="lbl">اسم الكافيه</span><input class="ai" id="s-n" type="text">
+        <span class="lbl">العنوان</span><input class="ai" id="s-a" type="text">
+        <span class="lbl">رقم الهاتف / واتساب</span><input class="ai" id="s-ph" type="text">
+        <span class="lbl">عبارة Hero</span><input class="ai" id="s-h" type="text">
+        <span class="lbl">نبذة "من نحن"</span><textarea class="ai" id="s-ab" style="min-height:65px;resize:none"></textarea>
+        <button class="a-btn a-btn-g" onclick="saveSt()" style="width:100%">💾 حفظ</button>
+      </div>
+      <div class="acard">
+        <div class="acard-t">🔑 تغيير كلمة المرور</div>
+        <span class="lbl">كلمة المرور الجديدة</span><input class="ai" id="s-pw" type="password" placeholder="••••••••">
+        <button class="a-btn a-btn-g" onclick="chgPw()">تغيير</button>
+      </div>
+      <div class="acard">
+        <div class="acard-t" style="color:#e74c3c">⚠️ خطر</div>
+        <button class="a-btn a-btn-r" onclick="resetAll()">🗑️ إعادة ضبط كل البيانات</button>
+      </div>
+    </div>
+    <div class="as" id="as-qr">
+      <div class="acard">
+        <div class="acard-t">📱 QR Code ديناميكي</div>
+        <span class="lbl">الرابط</span>
+        <input class="ai" id="qr-l" type="text" placeholder="https://wa.me/201022104206">
+        <button class="a-btn a-btn-g" onclick="genAQ()">🔄 توليد QR</button>
+        <div style="text-align:center;margin-top:14px"><div id="aQR" style="display:inline-block;background:#fff;padding:9px;border-radius:9px"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div id="em">
+  <div class="eb">
+    <h3>✏️ تعديل المنتج <button class="eb-cl" onclick="closeE()">✕</button></h3>
+    <input type="hidden" id="e-id">
+    <span class="lbl">اسم المنتج</span><input class="ai" id="e-n" type="text">
+    <span class="lbl">القسم</span><select class="asel" id="e-c"></select>
+    <span class="lbl">السعر</span><input class="ai" id="e-p" type="number">
+    <span class="lbl">الوصف</span><input class="ai" id="e-d" type="text">
+    <span class="lbl">رابط الصورة</span><input class="ai" id="e-i" type="text">
+    <label style="display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--t3);cursor:pointer;margin-bottom:8px"><input type="checkbox" id="e-pop"> منتج مميز</label>
+    <button class="a-btn a-btn-g" onclick="saveE()" style="width:100%">💾 حفظ التعديل</button>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="adm-lg">
+  <div class="lb">
+    <div class="l-logo">☕ Admin</div>
+    <div class="l-sub">لوحة تحكم Golden Cup Café</div>
+    <input class="l-inp" id="pIn" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="l-btn" onclick="doLogin()">🔑 دخول</button>
+    <div class="l-err" id="lErr"></div>
+    <button class="l-cl" onclick="hideLogin()">إلغاء</button>
+  </div>
+</div>
+<div class="toast" id="tst"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const DM=[
+ {id:'hot',cat:'☕ مشروبات ساخنة',img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300&h=240&fit=crop',items:[
+  {n:"شاي",p:25},{n:"ينسون",p:25},{n:"كركديه",p:25},{n:"نعناع",p:25},{n:"اسبريسو سنجل",p:25},
+  {n:"نسكافيه بلاك",p:30},{n:"كوفي ميكس",p:30},{n:"قرفة",p:30},{n:"حلبة",p:30},
+  {n:"قهوة تركي",p:35},{n:"ميكاتو",p:35},{n:"اسبانيش لاتيه",p:35},
+  {n:"شاي حليب",p:40},{n:"قرفة حليب",p:40},{n:"حلبة حليب",p:40},{n:"سحلب",p:40},
+  {n:"اسبريسو دبل",p:40},{n:"قهوة فرنسي",p:40},{n:"أمريكان كوفي",p:40},{n:"كوكتيل أعشاب",p:40},
+  {n:"نسكافيه حليب",p:45},{n:"هوت سيدر",p:45},{n:"هوت شوكليت",p:45},
+  {n:"سحلب بالمكسرات",p:50},{n:"لاتيه",p:50},{n:"كوردادو",p:50},{n:"جبنة سوداني",p:50},{n:"قهوة بندق",p:50},
+  {n:"موكا",p:55},{n:"كابتشينو",p:55},{n:"قهوة نوتيلا",p:55},{n:"قهوة لوتس",p:55},
+  {n:"هوت لوتس",p:55},{n:"هوت نوتيلا",p:55},{n:"سحلب بالفواكه",p:55},{n:"ليمون سخن",p:55},{n:"فلات وايت",p:55}
+ ]},
+ {id:'frappe',cat:'🧊 فرابيه وآيس كوفي',img:'https://images.unsplash.com/photo-1541167760496-1628856ab772?w=300&h=240&fit=crop',items:[
+  {n:"آيس موكا",p:55},{n:"فرابيه كراميل",p:55},{n:"فرابيه فانيليا",p:55},{n:"فرابيه شوكليت",p:55},
+  {n:"فرابيه سينكرز",p:55},{n:"فرابيه مالتيزرز",p:55},{n:"فرابيه تويكس",p:55},{n:"فرابيه كيت كات",p:55},{n:"فرابينتشينو",p:55},
+  {n:"آيس كوفي",p:75},{n:"آيس لاتيه",p:75},{n:"فرابيه باونتي",p:75}
+ ]},
+ {id:'shakes',cat:'🥤 ميلك شيك وموهيتو',img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300&h=240&fit=crop',items:[
+  {n:"ميلك شيك فراولة",p:59},{n:"ميلك شيك كراميل",p:59},{n:"ميلك شيك فانيليا",p:59},
+  {n:"ميلك شيك مارس",p:59},{n:"موهيتو كلاسيك",p:59},{n:"موهيتو أناناس",p:59},{n:"موهيتو فراولة",p:59},{n:"موهيتو بلوبيري",p:59},
+  {n:"ميلك شيك مانجو",p:64},{n:"ميلك شيك أوريو",p:64},
+  {n:"ميلك شيك GOLDEN",p:74,popular:true},{n:"موهيتو ريد بول",p:79},{n:"موهيتو GOLDEN",p:79,popular:true}
+ ]},
+ {id:'ctl',cat:'🍸 كوكتيلات',img:'https://images.unsplash.com/photo-1536935338788-846bb9981813?w=300&h=240&fit=crop',items:[
+  {n:"صن شاين",p:50},{n:"صن رايز",p:50},
+  {n:"هافانا كوفي",p:65},{n:"فلوريدا",p:65},{n:"هاواي",p:65},{n:"جولي بيتش",p:65},{n:"ريد ياشون",p:65},{n:"اسمايلز",p:65},{n:"ستروبيري مارجريتا",p:65},
+  {n:"تروبيكال",p:70},{n:"بيناكولادا",p:70},{n:"ويك إند",p:75},{n:"أريزونا",p:75},
+  {n:"كارزما كوكتيل",p:80},{n:"إنرجي",p:85},{n:"كريزي ريد بول",p:90},
+  {n:"كوكتيل سيشيال GOLDEN",p:100,popular:true}
+ ]},
+ {id:'juice',cat:'🧃 عصائر وسموثي',img:'https://images.unsplash.com/photo-1621506289157-a0fe4d88c76d?w=300&h=240&fit=crop',items:[
+  {n:"زبادي",p:34},{n:"أفوكادو",p:34},{n:"ليمون",p:34},{n:"ليمون نعناع",p:44},{n:"زبادي عسل",p:44},{n:"سموثي ليمون",p:49},
+  {n:"مانجو",p:54},{n:"فراولة",p:54},{n:"جوافة",p:54},{n:"برتقال",p:54},{n:"موز بلبن",p:54},{n:"بطيخ",p:54},{n:"كانتلوب",p:54},
+  {n:"سموثي فراولة",p:59},{n:"سموثي مانجا",p:59},{n:"سموثي جوافة",p:59},{n:"سموثي بطيخ",p:59},
+  {n:"سموثي برتقال",p:59},{n:"سموثي بلوبيري",p:59},{n:"سموثي ميكس بيري",p:59},{n:"زبادي فواكه",p:59},
+  {n:"مانجو كيوي",p:69},{n:"كيوي",p:74},{n:"كيوي حليب",p:79}
+ ]},
+ {id:'des',cat:'🍰 حلويات وسوفت درينك',img:'https://images.unsplash.com/photo-1587314168485-3236d6710814?w=300&h=240&fit=crop',items:[
+  {n:"مياه معدنية",p:10},{n:"أرز باللبن سادة",p:30},
+  {n:"سفن آب",p:35},{n:"بيبسي",p:35},{n:"إستينج",p:35},{n:"ميراندا",p:35},{n:"سبرايت",p:35},{n:"تويست",p:35},
+  {n:"شوبس",p:40},{n:"بيريل",p:40},{n:"فيروز",p:40},{n:"أرز باللبن بالمكسرات",p:45},{n:"أم علي سادة",p:50},
+  {n:"أم علي مكسرات",p:65},{n:"أرز باللبن بالفواكه",p:65},
+  {n:"تشبيز كيك",p:75},{n:"مولتن كيك",p:75,popular:true},{n:"فادج كيك",p:75},
+  {n:"ريد بول",p:80},{n:"أم علي فواكه",p:85},{n:"أم علي نوتيلا",p:85}
+ ]},
+ {id:'ch',cat:'🫖 جَبنة',img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=300&h=240&fit=crop',items:[
+  {n:"فنجان جبنة سادة",p:44},{n:"فنجان جبنة مع المكسرات",p:59},
+  {n:"جبنة × جبنة صغيرة",p:220},{n:"جبنة × جبنة كبيرة",p:330}
+ ]},
+ {id:'shi',cat:'💨 شيشة',img:'https://images.unsplash.com/photo-1585144979-0cf4b789e4b1?w=300&h=240&fit=crop',items:[
+  {n:"شيشة معسل سلوم & قصبص",p:25},{n:"شيشة فاكهة عادي",p:55},{n:"شيشة فاكهة عادي ميكس",p:70},
+  {n:"شيشة فاكهة فاخر",p:85},{n:"شيشة فاخر ميكس",p:110},{n:"شيشة كريستال ميكس",p:110},
+  {n:"شيشة معسل جيراك السلطان",p:120},{n:"شيشة كريستال",p:150}
+ ]}
+];
+const DS={name:'Golden Cup Café',addr:'ميدان الساعة — شارع المنشية — الطالبية فيصل',phone:'01022104206',hero:'مكانك المثالي للقعدة الحلوة والمزاج الرايق 😄',about:'Golden Cup Café — مكان صُمِّم لك أنت. سواء جاي تشرب قهوة بالهدوء، أو تقضي وقت مع أصحابك — إحنا هنا ليك 24 ساعة.',qr:'https://wa.me/201022104206',pw:btoa('golden2024')};
+const DESCS={'شاي':'شاي بلدي أصيل بدفا','قرفة':'قرفة مصرية بعطر يملا المكان','حلبة':'حلبة دافية ومريحة','ينسون':'ينسون بلدي منعش','كركديه':'كركديه أحمر بحموضة لطيفة','نعناع':'نعناع طازج منعش','ليمون سخن':'ليمون دافي بفيتامين C','نسكافيه بلاك':'نسكافيه قوي يصحيك','كوفي ميكس':'مزيج قهوة حلو ومتوازن','اسبريسو سنجل':'شوت اسبريسو مركز','ميكاتو':'ماكياتو برغوة حليب','قهوة تركي':'قهوة تركية بهيل وبهارات','أمريكان كوفي':'قهوة خفيفة وسلسة','شاي حليب':'شاي بلبن كريمي دافي','سحلب':'سحلب كريمي بجوز هند','لاتيه':'لاتيه ناعم بحليب متبخر','هوت سيدر':'تفاح ساخن بتوابل شتوية','كابتشينو':'كابتشينو برغوة مخملية','هوت شوكليت':'شوكولاتة ساخنة تذوب في الفم','موكا':'مزيج القهوة والشوكولاتة','قهوة نوتيلا':'قهوة بنوتيلا لمحبي الكريمة','قهوة لوتس':'قهوة بلوتس وكراميل رائع','هوت لوتس':'لوتس ساخن لا يُقاوَم','آيس كوفي':'قهوة مثلجة منعشة','آيس لاتيه':'لاتيه بارد للمزاج الكول','فرابيه كراميل':'فرابيه كراميل مدلل','فرابيه سينكرز':'سنيكرز بكراميل وفول سوداني','ميلك شيك فراولة':'شيك فراولة طازجة لذيذة','ميلك شيك مانجو':'شيك مانجو استوائي','موهيتو كلاسيك':'موهيتو بنعناع وليمون منعش','موهيتو ريد بول':'موهيتو ريد بول طاقة وانتعاش','كوكتيل سيشيال GOLDEN':'كوكتيل جولدن بجميع العصائر الطازجة 🌟','مانجو':'عصير مانجو استوائي طازج','فراولة':'عصير فراولة طازج وحلو','برتقال':'عصير برتقال بفيتامين C','بطيخ':'عصير بطيخ مرطب ومنعش','كيوي':'عصير كيوي أخضر منعش','أفوكادو':'أفوكادو كريمي بالفيتامينات','سموثي فراولة':'سموثي فراولة كريمي','سموثي مانجا':'سموثي مانجا استوائي','تشبيز كيك':'تشيز كيك بقاعدة بسكويت','مولتن كيك':'كيك شوكولاتة بقلب سائل','أم علي سادة':'أم علي مصرية بقشطة طازجة','أرز باللبن سادة':'أرز باللبن مصري أصيل','شيشة كريستال':'شيشة كريستال بأجواء فاخرة','شيشة فاكهة فاخر':'فاكهة فاخر بريميوم','فنجان جبنة سادة':'قهوة جبنة سودانية أصيلة'};
+const SVGS={
+hot:`<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="12" width="17" height="12" rx="3" fill="#D4A017" fill-opacity=".22" stroke="#D4A017" stroke-width="1.3"/><path d="M21 16h3a1.5 1.5 0 0 1 0 3h-3" stroke="#D4A017" stroke-width="1.3" stroke-linecap="round"/><path d="M9 9c0-2 3-2 3-4" stroke="#D4A017" stroke-width="1.3" stroke-linecap="round"/><path d="M14 9c0-2 3-2 3-4" stroke="#D4A017" stroke-width="1.3" stroke-linecap="round"/><line x1="4" y1="26" x2="21" y2="26" stroke="#D4A017" stroke-width="1.3" stroke-linecap="round"/></svg>`,
+frappe:`<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="6" width="14" height="18" rx="3" fill="#D4A017" fill-opacity=".2" stroke="#D4A017" stroke-width="1.3"/><path d="M17 4l3-3" stroke="#D4A017" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="14" cy="6" rx="7" ry="2" fill="#D4A017" fill-opacity=".3"/><path d="M9 14h10" stroke="#D4A017" stroke-width="1" stroke-linecap="round" opacity=".5"/></svg>`,
+shakes:`<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 8l2 17h8l2-17Z" fill="#D4A017" fill-opacity=".2" stroke="#D4A017" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="14" cy="8" rx="7" ry="2" fill="#D4A017" fill-opacity=".35"/><path d="M17 4l1-3" stroke="#D4A017" stroke-width="1.3" stroke-linecap="round"/><circle cx="14" cy="4" r="2" fill="#D4A017" fill-opacity=".5"/></svg>`,
+ctl:`<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 5h18l-9 12v7h-2v-7Z" fill="#D4A017" fill-opacity=".2" stroke="#D4A017" stroke-width="1.3" stroke-linejoin="round"/><line x1="11" y1="24" x2="17" y2="24" stroke="#D4A017" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="9" r="1.5" fill="#D4A017" fill-opacity=".6"/></svg>`,
+juice:`<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="7" width="14" height="17" rx="4" fill="#D4A017" fill-opacity=".2" stroke="#D4A017" stroke-width="1.3"/><path d="M18 4l2-3" stroke="#D4A017" stroke-width="1.3" stroke-linecap="round"/><path d="M7 14h14" stroke="#D4A017" stroke-width="1" stroke-linecap="round" opacity=".4"/><circle cx="11" cy="11" r="1.5" fill="#D4A017" fill-opacity=".45"/></svg>`,
+des:`<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="15" width="20" height="10" rx="3" fill="#D4A017" fill-opacity=".2" stroke="#D4A017" stroke-width="1.3"/><path d="M7 15c0-5 3-9 7-9s7 4 7 9" stroke="#D4A017" stroke-width="1.3" stroke-linecap="round"/><circle cx="14" cy="6" r="2.5" fill="#D4A017" fill-opacity=".5"/></svg>`,
+ch:`<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="14" cy="20" rx="10" ry="4" fill="#D4A017" fill-opacity=".2" stroke="#D4A017" stroke-width="1.3"/><rect x="8" y="10" width="12" height="10" rx="2.5" fill="#D4A017" fill-opacity=".18" stroke="#D4A017" stroke-width="1.3"/><path d="M11 10L9.5 6h9L17 10" stroke="#D4A017" stroke-width="1.3" stroke-linejoin="round"/><circle cx="14" cy="15" r="1.5" fill="#D4A017" fill-opacity=".5"/></svg>`,
+shi:`<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="10" r="5" fill="#D4A017" fill-opacity=".18" stroke="#D4A017" stroke-width="1.3"/><rect x="12.5" y="15" width="3" height="7" fill="#D4A017" fill-opacity=".28"/><ellipse cx="14" cy="22" rx="6" ry="2.5" fill="#D4A017" fill-opacity=".25" stroke="#D4A017" stroke-width="1.3"/><path d="M14 5V3" stroke="#D4A017" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="14" cy="3" rx="3.5" ry="1.3" fill="#D4A017" fill-opacity=".3"/></svg>`
+};
+
+let MD=JSON.parse(localStorage.getItem('gc_m')||'null')||JSON.parse(JSON.stringify(DM));
+let ST=JSON.parse(localStorage.getItem('gc_s')||'null')||{...DS};
+let cart=[],orderDone=false,curCat='all';
+
+function save(){localStorage.setItem('gc_m',JSON.stringify(MD));localStorage.setItem('gc_s',JSON.stringify(ST));}
+function svgOf(id){return SVGS[id]||SVGS.hot;}
+function imgOf(sec,ci){return ci.img||(sec.img||'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300&h=240&fit=crop');}
+function descOf(ci){return ci.desc||DESCS[ci.n]||'من أفضل المذاقات في Golden Cup Café ✨';}
+
+/* CART */
+function addC(id,name,price){const e=cart.find(c=>c.id===id);e?e.qty++:cart.push({id,name,price,qty:1});updBar();toast(`✅ تم إضافة ${name}`);}
+function rmC(id){const e=cart.find(c=>c.id===id);if(!e)return;e.qty>1?e.qty--:cart=cart.filter(c=>c.id!==id);updBar();}
+function getQ(id){return(cart.find(c=>c.id===id)||{qty:0}).qty;}
+function totAmt(){return cart.reduce((s,c)=>s+c.price*c.qty,0);}
+function totCnt(){return cart.reduce((s,c)=>s+c.qty,0);}
+function updBar(){
+  const cnt=totCnt(),tot=totAmt();
+  document.getElementById('cbC').textContent=cnt;
+  document.getElementById('cbT').textContent=tot.toLocaleString('ar-EG')+' جنيه';
+  document.getElementById('cart-bar').classList.toggle('show',cnt>0);
+  renderM();renderCP();
+}
+function openCart(){document.getElementById('cart-panel').classList.add('open');}
+function closeCart(){document.getElementById('cart-panel').classList.remove('open');}
+function clearCart(){cart=[];orderDone=false;updBar();}
+function renderCP(){
+  const el=document.getElementById('cCont');
+  if(orderDone){
+    const ph=ST.phone.replace(/^0/,'');
+    const wa=`https://wa.me/2${ph}?text=${encodeURIComponent('طلب جديد من Golden Cup Café 🎉\n'+cart.map(c=>`${c.name} x${c.qty} = ${c.price*c.qty}ج`).join('\n')+'\n\nالإجمالي: '+totAmt()+'ج')}`;
+    el.innerHTML=`<div class="od"><div class="od-i">🎉</div><h3>تم استلام طلبك!</h3><p>هنتواصل معاك في أقرب وقت ❤️</p><a class="wa-btn" href="${wa}" target="_blank">📱 تأكيد عبر واتساب</a><button class="cl-btn" onclick="clearCart();closeCart()" style="margin-top:10px">طلب جديد</button></div>`;
+    return;
+  }
+  if(!cart.length){el.innerHTML='<div class="ec"><div class="ec-i">🛒</div><p>السلة فارغة<br>ابدأ بإضافة منتجات</p></div>';return;}
+  const its=cart.map(c=>`<div class="ci"><div class="qc"><button class="qb" onclick="rmC('${c.id}')">−</button><span class="qn">${c.qty}</span><button class="qb" onclick="addC('${c.id}','${c.name.replace(/'/g,"\\'")}',${c.price})">+</button></div><div class="ci-n">${c.name}</div><div class="ci-p">${(c.price*c.qty).toLocaleString()} ج</div><button class="ci-d" onclick="cart=cart.filter(x=>x.id!=='${c.id}');updBar()">🗑</button></div>`).join('');
+  const tot=totAmt();
+  el.innerHTML=its+`<div class="sum" style="margin-top:10px"><div class="sr"><span>المجموع</span><span>${tot.toLocaleString()} جنيه</span></div><div class="sr"><span>الضريبة</span><span>غير مشمولة</span></div><div class="st"><span>الإجمالي</span><span>${tot.toLocaleString()} جنيه</span></div><div class="tax-n">* الأسعار لا تشمل ضريبة القيمة المضافة</div></div><button class="ck-btn" onclick="orderDone=true;renderCP()">🎉 تأكيد الطلب</button><button class="cl-btn" onclick="clearCart()">🗑️ مسح الطلب</button>`;
+}
+
+/* MENU RENDER */
+function renderM(){
+  const q=(document.getElementById('sIn')||{value:''}).value.trim().toLowerCase();
+  const wrap=document.getElementById('mBody');if(!wrap)return;
+  let html='';
+  MD.forEach(sec=>{
+    if(curCat!=='all'&&sec.id!==curCat)return;
+    let its=sec.items.filter(i=>!i.hidden&&(!q||i.n.toLowerCase().includes(q)));
+    if(!its.length)return;
+    const cards=its.map(it=>{
+      const uid=`${sec.id}__${it.n}`;
+      const qty=getQ(uid);
+      const badge=it.popular?'<div class="pop-b">⭐ مميز</div>':'';
+      const ctrl=qty>0?`<div class="qc"><button class="qb" onclick="rmC('${uid}')">−</button><span class="qn">${qty}</span><button class="qb" onclick="addC('${uid}','${it.n.replace(/'/g,"\\'")}',${it.p})">+</button></div>`:`<button class="ab" onclick="addC('${uid}','${it.n.replace(/'/g,"\\'")}',${it.p})">+</button>`;
+      return`<div class="pc${it.hidden?' hp':''}">${badge}<div class="pi"><img src="${imgOf(sec,it)}" alt="${it.n}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300&h=240&fit=crop'"><div class="p-ico">${svgOf(sec.id)}</div></div><div class="pb"><div class="pn">${it.n}</div><div class="pd">${descOf(it)}</div><div class="pf"><div class="pp">${it.p}<small> جنيه</small></div>${ctrl}</div></div></div>`;
+    }).join('');
+    html+=`<div class="m-sec show"><div class="m-stt">${sec.cat}</div><div class="pg">${cards}</div></div>`;
+  });
+  wrap.innerHTML=html||'<div style="text-align:center;padding:38px;color:var(--t3)">لا توجد نتائج 🔍</div>';
+}
+function buildCats(){
+  const r=document.getElementById('catsR');if(!r)return;
+  r.innerHTML=`<button class="cp on" onclick="fC('all',this)">الكل</button>`+MD.map(s=>`<button class="cp" onclick="fC('${s.id}',this)">${s.cat}</button>`).join('');
+}
+function fC(id,btn){
+  curCat=id;
+  document.querySelectorAll('.cp').forEach(b=>b.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  renderM();
+}
+
+/* QR */
+function mkQR(elId,url,sz){
+  const el=document.getElementById(elId);if(!el||typeof QRCode==='undefined')return;
+  el.innerHTML='';
+  new QRCode(el,{text:url||ST.qr||'https://wa.me/201022104206',width:sz||96,height:sz||96,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M});
+}
+function genAQ(){
+  const l=document.getElementById('qr-l').value||ST.qr;
+  mkQR('aQR',l,120);
+}
+
+/* ADMIN */
+function showLogin(){document.getElementById('adm-lg').classList.add('show');}
+function hideLogin(){document.getElementById('adm-lg').classList.remove('show');document.getElementById('pIn').value='';document.getElementById('lErr').textContent='';}
+function doLogin(){
+  const p=document.getElementById('pIn').value;
+  if(btoa(p)===ST.pw){hideLogin();openAdm();}
+  else{document.getElementById('lErr').textContent='❌ كلمة مرور خاطئة';}
+}
+function openAdm(){
+  document.getElementById('adm-ov').classList.add('show');
+  loadST();renderAS();renderAI();popCats();
+  document.getElementById('qr-l').value=ST.qr||'';
+}
+function closeAdm(){document.getElementById('adm-ov').classList.remove('show');}
+function showAT(id){
+  const tabs=['dash','items','add','set','qr'];
+  document.querySelectorAll('.at').forEach((b,i)=>b.classList.toggle('on',tabs[i]===id));
+  document.querySelectorAll('.as').forEach(s=>s.classList.remove('show'));
+  document.getElementById('as-'+id).classList.add('show');
+  if(id==='qr')setTimeout(genAQ,100);
+}
+function popCats(){
+  const opts=MD.map(s=>`<option value="${s.id}">${s.cat}</option>`).join('');
+  ['a-c','e-c'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=opts;});
+  const f=document.getElementById('admCF');
+  if(f)f.innerHTML=`<option value="">كل الأقسام</option>`+MD.map(s=>`<option value="${s.id}">${s.cat}</option>`).join('');
+}
+function renderAS(){
+  const tot=MD.reduce((s,sec)=>s+sec.items.length,0);
+  const vis=MD.reduce((s,sec)=>s+sec.items.filter(i=>!i.hidden).length,0);
+  const pop=MD.reduce((s,sec)=>s+sec.items.filter(i=>i.popular).length,0);
+  document.getElementById('admSt').innerHTML=`<div class="astat"><div class="as-n">${tot}</div><div class="as-l">إجمالي المنتجات</div></div><div class="astat"><div class="as-n">${vis}</div><div class="as-l">منتجات ظاهرة</div></div><div class="astat"><div class="as-n">${tot-vis}</div><div class="as-l">منتجات مخفية</div></div><div class="astat"><div class="as-n">${pop}</div><div class="as-l">منتجات مميزة</div></div><div class="astat"><div class="as-n">${MD.length}</div><div class="as-l">عدد الأقسام</div></div>`;
+  const topH=MD.flatMap(s=>s.items.filter(i=>i.popular)).slice(0,6).map(i=>`<div class="ai-row"><span class="ai-n">⭐ ${i.n}</span><span class="ai-p">${i.p} ج</span></div>`).join('')||'<p style="color:var(--t3);font-size:.8rem">لا يوجد منتجات مميزة</p>';
+  document.getElementById('topIt').innerHTML=topH;
+}
+function renderAI(){
+  const q=(document.getElementById('admSr').value||'').toLowerCase();
+  const cf=document.getElementById('admCF').value;
+  let html='';
+  MD.forEach(sec=>{
+    if(cf&&sec.id!==cf)return;
+    const its=sec.items.filter(i=>!q||i.n.toLowerCase().includes(q));
+    if(!its.length)return;
+    html+=`<div style="color:var(--g);font-size:.78rem;font-weight:700;margin:10px 0 5px;padding-right:4px">${sec.cat}</div>`;
+    its.forEach(it=>{
+      const ri=sec.items.indexOf(it);
+      html+=`<div class="ai-row"><span class="ai-n">${it.n}</span><span class="ai-p">${it.p}ج</span><span style="font-size:.65rem;color:var(--t3);min-width:30px">${it.popular?'⭐':''}</span><div class="ai-btns"><button class="tgl ${it.hidden?'h':'v'}" onclick="togI('${sec.id}',${ri})">${it.hidden?'مخفي':'ظاهر'}</button><button class="a-btn a-btn-g a-btn-sm" onclick="openE('${sec.id}',${ri})">✏️</button><button class="a-btn a-btn-r a-btn-sm" onclick="delI('${sec.id}',${ri})">🗑</button></div></div>`;
+    });
+  });
+  document.getElementById('aiList').innerHTML=html||'<p style="color:var(--t3);font-size:.8rem">لا توجد نتائج</p>';
+}
+function togI(sid,idx){const s=MD.find(x=>x.id===sid);if(!s)return;s.items[idx].hidden=!s.items[idx].hidden;save();renderAI();renderM();toast(s.items[idx].hidden?'👁️ تم إخفاء المنتج':'✅ تم إظهار المنتج');}
+function delI(sid,idx){if(!confirm('هل تريد حذف هذا المنتج؟'))return;const s=MD.find(x=>x.id===sid);if(!s)return;s.items.splice(idx,1);save();renderAI();renderM();renderAS();toast('🗑️ تم حذف المنتج');}
+function openE(sid,idx){
+  const s=MD.find(x=>x.id===sid),it=s.items[idx];
+  document.getElementById('e-id').value=sid+'|'+idx;
+  document.getElementById('e-n').value=it.n;
+  document.getElementById('e-c').value=sid;
+  document.getElementById('e-p').value=it.p;
+  document.getElementById('e-d').value=it.desc||'';
+  document.getElementById('e-i').value=it.img||'';
+  document.getElementById('e-pop').checked=!!it.popular;
+  document.getElementById('em').classList.add('show');
+}
+function closeE(){document.getElementById('em').classList.remove('show');}
+function saveE(){
+  const[sid,idx]=document.getElementById('e-id').value.split('|');
+  const s=MD.find(x=>x.id===sid),it=s.items[+idx];
+  const nc=document.getElementById('e-c').value,ns=MD.find(x=>x.id===nc);
+  const upd={n:document.getElementById('e-n').value,p:+document.getElementById('e-p').value,desc:document.getElementById('e-d').value,img:document.getElementById('e-i').value,popular:document.getElementById('e-pop').checked,hidden:it.hidden};
+  s.items.splice(+idx,1);ns.items.push(upd);ns.items.sort((a,b)=>a.p-b.p);
+  save();closeE();renderAI();renderM();renderAS();toast('✅ تم تعديل المنتج');
+}
+function addItem(){
+  const n=document.getElementById('a-n').value.trim(),cat=document.getElementById('a-c').value,p=+document.getElementById('a-p').value;
+  if(!n||!p){toast('⚠️ أدخل الاسم والسعر');return;}
+  const s=MD.find(x=>x.id===cat);if(!s){toast('⚠️ اختر قسمًا');return;}
+  s.items.push({n,p,desc:document.getElementById('a-d').value,img:document.getElementById('a-i').value,popular:document.getElementById('a-pop').checked});
+  s.items.sort((a,b)=>a.p-b.p);save();
+  ['a-n','a-p','a-d','a-i'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('a-pop').checked=false;
+  renderAI();renderM();renderAS();toast('✅ تم إضافة المنتج');showAT('items');
+}
+function loadST(){
+  document.getElementById('s-n').value=ST.name||'';
+  document.getElementById('s-a').value=ST.addr||'';
+  document.getElementById('s-ph').value=ST.phone||'';
+  document.getElementById('s-h').value=ST.hero||'';
+  document.getElementById('s-ab').value=ST.about||'';
+}
+function saveST(){
+  ST.name=document.getElementById('s-n').value;
+  ST.addr=document.getElementById('s-a').value;
+  ST.phone=document.getElementById('s-ph').value;
+  ST.hero=document.getElementById('s-h').value;
+  ST.about=document.getElementById('s-ab').value;
+  ST.qr=document.getElementById('qr-l').value;
+  save();applyS();toast('💾 تم حفظ الإعدادات');
+}
+function chgPw(){const p=document.getElementById('s-pw').value;if(!p||p.length<4){toast('⚠️ كلمة المرور قصيرة');return;}ST.pw=btoa(p);save();document.getElementById('s-pw').value='';toast('✅ تم تغيير كلمة المرور');}
+function resetAll(){if(!confirm('سيتم حذف كل البيانات. هل أنت متأكد؟'))return;localStorage.removeItem('gc_m');localStorage.removeItem('gc_s');location.reload();}
+function applyS(){
+  const s=ST;
+  ['siteName','hName'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=s.name||'Golden Cup';});
+  const els={hSub:s.hero,hAddr:`📍 ${s.addr}`,hPhone:`📞 ${s.phone}`,aboutTxt:s.about,cAddr:s.addr,menuInfo:`📍 ${s.addr} | 📞 ${s.phone}`,fAddr:`📍 ${s.addr} | 📞 ${s.phone} | ⏰ 24 ساعة`};
+  Object.entries(els).forEach(([id,val])=>{const el=document.getElementById(id);if(el)el.textContent=val;});
+  const cph=document.getElementById('cPhone');if(cph){cph.textContent=s.phone;cph.href='tel:'+s.phone;}
+  const cwa=document.getElementById('cWa');if(cwa)cwa.href=`https://wa.me/2${s.phone.replace(/^0/,'')}`;
+}
+function toast(msg,d=2200){const t=document.getElementById('tst');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),d);}
+function toggleNav(){document.getElementById('navL').classList.toggle('open');}
+function closeNav(){document.getElementById('navL').classList.remove('open');}
+function sendMsg(){const n=document.getElementById('cfN').value,ph=document.getElementById('cfP').value,m=document.getElementById('cfM').value;const txt=`مرحبا من موقع Golden Cup 👋\nالاسم: ${n}\nالهاتف: ${ph}\nالرسالة: ${m}`;window.open(`https://wa.me/2${ST.phone.replace(/^0/,'')}?text=${encodeURIComponent(txt)}`,'_blank');}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  applyS();buildCats();renderM();renderCP();
+  setTimeout(()=>mkQR('qrC',ST.qr||'https://wa.me/201022104206',100),600);
+});
+</script>
+</body>
+</html>
